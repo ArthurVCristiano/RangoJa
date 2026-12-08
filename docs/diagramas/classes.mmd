@@ -1,0 +1,46 @@
+classDiagram
+    class Configuracao {
+        -Configuracao instancia
+        -GeradorIds geradorIds
+        +getInstancia() Configuracao
+        +getGeradorIds() GeradorIds
+    }
+    class GeradorIds {
+        +proximoId() long
+    }
+    class CriadorPedido {
+        <<abstract>>
+        +criarPedido() Pedido
+    }
+    class CriadorPedidoAplicativo
+    class CriadorPedidoBalcao
+    class CriadorPedidoTelefone
+    class Pedido
+    class FabricaPagamento {
+        <<interface>>
+        +criarProcessador() ProcessadorPagamento
+        +criarComprovante() ComprovantePagamento
+        +criarAntifraude() ServicoAntifraude
+    }
+    class PagFacilFactory
+    class BancoDoValeFactory
+    class ProcessadorPagamento {
+        <<interface>>
+    }
+    class ComprovantePagamento {
+        <<interface>>
+    }
+    class ServicoAntifraude {
+        <<interface>>
+    }
+    class ItemCardapio
+    class ItemPedido
+
+    Configuracao *-- GeradorIds
+    CriadorPedido <|-- CriadorPedidoAplicativo
+    CriadorPedido <|-- CriadorPedidoBalcao
+    CriadorPedido <|-- CriadorPedidoTelefone
+    CriadorPedido ..> Pedido : cria
+    FabricaPagamento <|.. PagFacilFactory
+    FabricaPagamento <|.. BancoDoValeFactory
+    ItemPedido --> ItemCardapio
