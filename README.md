@@ -27,7 +27,7 @@ Requisitos: Java 17 ou superior, sem bibliotecas externas.
     javac -d out $(find src -name "*.java")
     java -cp out br.udesc.ceavi.ppr.projeto.app.Main
 
-## Estado atual (primeiro commit)
+## Estado atual (Primeiro commit - 3bf9dde )
 
 Este commit contém apenas a estrutura inicial do projeto, organizada para a Entrega 1:
 
@@ -48,7 +48,7 @@ As funcionalidades ainda não foram implementadas.
 - RF04: criação de pedidos conforme o canal de venda (aplicativo, balcão, telefone)
 - RF05: pagamento por diferentes provedores (processador, comprovante e antifraude compatíveis)
 
-## Declaração de uso de IA (Primeiro Commit)
+## Declaração de uso de IA (Primeiro Commit - 3bf9dde )
 
 Utilizamos o Claude (Anthropic) como ferramenta de apoio na definição da estrutura
 de diretórios e da organização dos pacotes do código-fonte, de acordo com os
