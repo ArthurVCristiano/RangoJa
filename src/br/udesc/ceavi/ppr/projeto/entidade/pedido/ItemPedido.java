@@ -1,6 +1,6 @@
 package br.udesc.ceavi.ppr.projeto.dominio.pedido;
 
-import br.udesc.ceavi.ppr.projeto.dominio.cardapio.ItemCardapio;
+import br.udesc.ceavi.ppr.projeto.entidade.cardapio.ItemCardapio;
 import java.math.BigDecimal;
 
 public class ItemPedido {
