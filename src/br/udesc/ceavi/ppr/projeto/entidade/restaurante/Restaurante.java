@@ -1,10 +1,12 @@
 package br.udesc.ceavi.ppr.projeto.entidade.restaurante;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import br.udesc.ceavi.ppr.projeto.entidade.cardapio.Cardapio;
 import br.udesc.ceavi.ppr.projeto.entidade.funcionario.Funcionario;
+import br.udesc.ceavi.ppr.projeto.entidade.pedido.Pedido;
 import br.udesc.ceavi.ppr.projeto.entidade.proprietario.Proprietario;
 
 public class Restaurante {
@@ -14,7 +16,37 @@ public class Restaurante {
 	private StatusRestaurante status;
 	private List<Funcionario> funcionarios;
 	private List<Cardapio> cardapios;
+	private List<Pedido> pedidos;
 	
+	
+	public Restaurante(Proprietario proprietario, String endereco, String nome,
+			ArrayList<Funcionario> funcionarios, ArrayList<Cardapio> cardapios, ArrayList<Pedido> pedidos) {
+		super();
+		this.proprietario = proprietario;
+		this.endereco = endereco;
+		this.nome = nome;
+		this.status = StatusRestaurante.FORA_DE_HORARIO;
+		this.funcionarios = funcionarios;
+		this.cardapios = cardapios;
+		this.pedidos = pedidos;
+	}
+	
+	public Restaurante(Proprietario proprietario, String endereco, String nome, StatusRestaurante status){
+		super();
+		this.proprietario = proprietario;
+		this.endereco = endereco;
+		this.nome = nome;
+		this.status = StatusRestaurante.FORA_DE_HORARIO;
+		this.funcionarios = new ArrayList<Funcionario>();
+		this.cardapios = new ArrayList<Cardapio>();
+		this.pedidos = new ArrayList<Pedido>();
+	}
+	
+	public String mostrarInformações() {
+		StringBuilder sb = new StringBuilder();
+		
+		return null;
+	}
 	public List<Funcionario> getFuncionarios() {
 		return funcionarios;
 	}
@@ -27,11 +59,11 @@ public class Restaurante {
 	public List<Cardapio> getCardapios() {
 		return Collections.unmodifiableList(cardapios);
 	}
-	public void addFuncionario(Funcionario funcionario) {
-		this.funcionarios.add(funcionario);
+	public void addCardapio(Cardapio cardapio) {
+		this.cardapios.add(cardapio);
 	}	
-	public void removeFuncionario(Funcionario funcionario) {
-		this.funcionarios.remove(funcionario);
+	public void removeCardapio(Cardapio cardapio) {
+		this.cardapios.remove(cardapio);
 	}
 	public Proprietario getProprietario() { 
 		return proprietario;
@@ -58,6 +90,8 @@ public class Restaurante {
 		this.status = status;
 	}
 	
-	
+	public class RestauranteBuilder{
+		
+	}
 	
 }
