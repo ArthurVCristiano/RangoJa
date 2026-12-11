@@ -2,6 +2,7 @@ package br.udesc.ceavi.ppr.projeto.entidade.entregador;
 
 import br.udesc.ceavi.ppr.projeto.entidade.funcionario.Funcionario;
 import br.udesc.ceavi.ppr.projeto.entidade.funcionario.StatusFuncionario;
+import br.udesc.ceavi.ppr.projeto.entidade.restaurante.Restaurante;
 
 public class Entregador extends Funcionario{
 

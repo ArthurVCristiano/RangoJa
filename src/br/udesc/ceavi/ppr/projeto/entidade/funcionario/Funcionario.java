@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import br.udesc.ceavi.ppr.projeto.entidade.restaurante.Restaurante;
 import br.udesc.ceavi.ppr.projeto.entidade.usuario.Usuario;
 
-public class Funcionario extends Usuario {
+public abstract class Funcionario extends Usuario {
 
 	protected BigDecimal salario;
 	protected StatusFuncionario status;
