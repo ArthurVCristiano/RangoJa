@@ -1,4 +1,12 @@
-package br.udesc.ceavi.ppr.projeto.dominio.entregador;
+package br.udesc.ceavi.ppr.projeto.entidade.entregador;
 
-public class Entregador {
+import br.udesc.ceavi.ppr.projeto.entidade.funcionario.Funcionario;
+import br.udesc.ceavi.ppr.projeto.entidade.funcionario.StatusFuncionario;
+
+public class Entregador extends Funcionario{
+
+	public Entregador(String nome, String email, String telefone, Restaurante restaurante) {
+		super(nome, email, telefone, StatusFuncionario.PRESENTE_DISPONIVEL, restaurante);
+		// TODO Auto-generated constructor stub
+	}
 }

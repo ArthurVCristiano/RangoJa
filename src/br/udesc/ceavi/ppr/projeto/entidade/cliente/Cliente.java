@@ -1,4 +1,6 @@
-package br.udesc.ceavi.ppr.projeto.dominio.cliente;
+package br.udesc.ceavi.ppr.projeto.entidade.cliente;
 
-public class Cliente {
+import br.udesc.ceavi.ppr.projeto.entidade.usuario.Usuario;
+
+public class Cliente extends Usuario{
 }
