@@ -1,11 +1,11 @@
 package br.udesc.ceavi.ppr.projeto.repository;
 
-import java.util.ArrayList;
+import java.util.List;
 
-public interface RepositoryMockInterface {
-	
-	public void save(Object objeto); 
-	public void update(Object objeto);
-	public ArrayList<Object> get();
-	public void delete(Object objeto);
+public interface RepositoryMockInterface<T> {
+
+	public void save(T objeto);
+	public void update(T objeto);
+	public List<T> get();
+	public void delete(T objeto);
 }

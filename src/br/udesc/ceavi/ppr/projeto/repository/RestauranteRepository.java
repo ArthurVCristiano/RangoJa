@@ -1,35 +1,26 @@
 package br.udesc.ceavi.ppr.projeto.repository;
 
-import java.util.ArrayList;
+import java.util.List;
 
+import br.udesc.ceavi.ppr.projeto.entidade.cliente.Cliente;
+import br.udesc.ceavi.ppr.projeto.entidade.pedido.Pedido;
+import br.udesc.ceavi.ppr.projeto.entidade.proprietario.Proprietario;
 import br.udesc.ceavi.ppr.projeto.entidade.restaurante.Restaurante;
 
-public class RestauranteRepository implements RepositoryMockInterface {
+public class RestauranteRepository extends RepositorioMemoria<Restaurante> {
 
-	private ArrayList<Restaurante> restaurante;
-	
-	@Override
-	public void save(Object restaurante) {
-		
-		
+	public List<Restaurante> buscarPorProprietario(Proprietario proprietario) {
+		return get().stream().filter(r -> r.getProprietario() == proprietario).toList();
 	}
 
-	@Override
-	public void update(Object objeto) {
-		// TODO Auto-generated method stub
-		
+	public List<Pedido> buscarPedidosPorProprietario(Proprietario proprietario) {
+		return buscarPorProprietario(proprietario).stream().flatMap(r -> r.getPedidos().stream()).toList();
 	}
 
-	@Override
-	public void delete(Object objeto) {
-		// TODO Auto-generated method stub
-		
+	public List<Pedido> buscarPedidosPorCliente(Cliente cliente) {
+		return get().stream()
+				.flatMap(r -> r.getPedidos().stream())
+				.filter(p -> p.getCliente() == cliente)
+				.toList();
 	}
-
-	@Override
-	public ArrayList<Object> get() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 }

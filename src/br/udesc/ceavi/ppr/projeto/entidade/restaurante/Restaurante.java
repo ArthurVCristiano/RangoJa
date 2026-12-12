@@ -3,9 +3,13 @@ package br.udesc.ceavi.ppr.projeto.entidade.restaurante;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import br.udesc.ceavi.ppr.projeto.entidade.cardapio.Cardapio;
+import br.udesc.ceavi.ppr.projeto.entidade.cardapio.ItemCardapio;
+import br.udesc.ceavi.ppr.projeto.entidade.entregador.Entregador;
 import br.udesc.ceavi.ppr.projeto.entidade.funcionario.Funcionario;
+import br.udesc.ceavi.ppr.projeto.entidade.funcionario.StatusFuncionario;
 import br.udesc.ceavi.ppr.projeto.entidade.pedido.Pedido;
 import br.udesc.ceavi.ppr.projeto.entidade.proprietario.Proprietario;
 
@@ -36,13 +40,13 @@ public class Restaurante {
 		this.proprietario = proprietario;
 		this.endereco = endereco;
 		this.nome = nome;
-		this.status = StatusRestaurante.FORA_DE_HORARIO;
+		this.status = status;
 		this.funcionarios = new ArrayList<Funcionario>();
 		this.cardapios = new ArrayList<Cardapio>();
 		this.pedidos = new ArrayList<Pedido>();
 	}
 	
-	public String mostrarInforma��es() {
+	public String mostrarInformações() {
 		StringBuilder sb = new StringBuilder();
 		
 		return null;
@@ -90,6 +94,37 @@ public class Restaurante {
 		this.status = status;
 	}
 	
+	public String resumo() {
+		return nome + " - " + endereco + " (" + status + ")";
+	}
+
+	// O restaurante pode ter vários cardápios; os itens são o conjunto de todos eles.
+	public Cardapio getCardapioPrincipal() {
+		if (cardapios.isEmpty()) {
+			cardapios.add(new Cardapio());
+		}
+		return cardapios.get(0);
+	}
+
+	public List<ItemCardapio> getItensCardapio() {
+		return cardapios.stream().flatMap(c -> c.getItens().stream()).toList();
+	}
+
+	public List<Pedido> getPedidos() {
+		return Collections.unmodifiableList(pedidos);
+	}
+
+	public void addPedido(Pedido pedido) {
+		this.pedidos.add(pedido);
+	}
+
+	public Optional<Entregador> buscarEntregadorDisponivel() {
+		return funcionarios.stream()
+				.filter(f -> f instanceof Entregador && f.getStatus() == StatusFuncionario.PRESENTE_DISPONIVEL)
+				.map(f -> (Entregador) f)
+				.findFirst();
+	}
+
 	public class RestauranteBuilder{
 		
 	}

@@ -15,7 +15,14 @@ public abstract class Funcionario extends Usuario {
 		super(nome, email, telefone);
 		this.status = status;
 		this.restaurante = restaurante;
-		// TODO Auto-generated constructor stub
+	}
+
+	public StatusFuncionario getStatus() {
+		return status;
+	}
+
+	public Restaurante getRestaurante() {
+		return restaurante;
 	}
 
 }
