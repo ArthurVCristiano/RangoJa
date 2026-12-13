@@ -1,0 +1,61 @@
+classDiagram
+    direction LR
+
+    %% ===== Config (Singleton) =====
+    class Configuracao {
+        <<singleton>>
+        -Configuracao INSTANCIA$
+        -GeradorIds geradorIds
+        -BigDecimal taxaServicoPercentual
+        -BigDecimal raioMaximoEntregaKm
+        +getInstancia()$ Configuracao
+        +getGeradorIds() GeradorIds
+        +getTaxaServicoPercentual() BigDecimal
+        +setTaxaServicoPercentual(BigDecimal)
+        +getRaioMaximoEntregaKm() BigDecimal
+        +setRaioMaximoEntregaKm(BigDecimal)
+    }
+    class GeradorIds {
+        -AtomicLong sequencia
+        +proximoId() long
+        +proximoIdPedido() String
+    }
+    Configuracao *-- "1" GeradorIds
+
+    %% ===== Canal (Factory Method) =====
+    class CriadorPedido {
+        <<abstract>>
+        -Configuracao configuracao
+        +criarPedido(Restaurante, Cliente, Carrinho)* Pedido
+        #proximoId() String
+        #percentualTaxaServico() BigDecimal
+        #atribuirEntregadorDisponivel(Pedido)
+    }
+    class CriadorPedidoAplicativo {
+        +criarPedido(Restaurante, Cliente, Carrinho) Pedido
+    }
+    class CriadorPedidoBalcao {
+        +criarPedido(Restaurante, Cliente, Carrinho) Pedido
+    }
+    class CriadorPedidoTelefone {
+        -BigDecimal TAXA_ATENDIMENTO$
+        +criarPedido(Restaurante, Cliente, Carrinho) Pedido
+    }
+
+    CriadorPedido <|-- CriadorPedidoAplicativo
+    CriadorPedido <|-- CriadorPedidoBalcao
+    CriadorPedido <|-- CriadorPedidoTelefone
+    CriadorPedido --> "1" Configuracao
+    CriadorPedido ..> Pedido : «create»
+    CriadorPedido ..> CanalVenda
+
+    class Restaurante
+    class Cliente
+    class Carrinho
+    class CanalVenda {
+        <<enumeration>>
+    }
+    class Pedido
+    CriadorPedido ..> Restaurante
+    CriadorPedido ..> Cliente
+    CriadorPedido ..> Carrinho

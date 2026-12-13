@@ -1,0 +1,156 @@
+classDiagram
+    direction TB
+
+    %% ===== Usuários =====
+    class Usuario {
+        <<abstract>>
+        #String nome
+        #String email
+        #String telefone
+        +getNome() String
+        +getEmail() String
+        +getTelefone() String
+        +setNome(String)
+        +setEmail(String)
+        +setTelefone(String)
+    }
+    class Cliente
+    class Administrador
+    class Proprietario {
+        +cadastrarFuncionarios(Restaurante, ArrayList~Funcionario~)
+    }
+    class Funcionario {
+        <<abstract>>
+        #BigDecimal salario
+        #StatusFuncionario status
+        #Restaurante restaurante
+        +getStatus() StatusFuncionario
+        +getRestaurante() Restaurante
+    }
+    class Cozinheiro
+    class Entregador
+    class StatusFuncionario {
+        <<enumeration>>
+        DEMITIDO
+        FOLGA
+        AUSENTE
+        INTERVALO
+        PRESENTE_INDISPONIVEL
+        PRESENTE_DISPONIVEL
+    }
+
+    Usuario <|-- Cliente
+    Usuario <|-- Administrador
+    Usuario <|-- Proprietario
+    Usuario <|-- Funcionario
+    Funcionario <|-- Cozinheiro
+    Funcionario <|-- Entregador
+    Funcionario --> StatusFuncionario
+
+    %% ===== Restaurante e cardápio =====
+    class Restaurante {
+        -Proprietario proprietario
+        -String endereco
+        -String nome
+        -StatusRestaurante status
+        -List~Funcionario~ funcionarios
+        -List~Cardapio~ cardapios
+        -List~Pedido~ pedidos
+        +addFuncionario(Funcionario)
+        +removeFuncionario(Funcionario)
+        +addCardapio(Cardapio)
+        +removeCardapio(Cardapio)
+        +addPedido(Pedido)
+        +getCardapioPrincipal() Cardapio
+        +getItensCardapio() List~ItemCardapio~
+        +buscarEntregadorDisponivel() Optional~Entregador~
+        +resumo() String
+    }
+    class StatusRestaurante {
+        <<enumeration>>
+        FECHADO_PERMANENTEMENTE
+        INTERDITADO
+        FORA_DE_HORARIO
+        ABERTO
+    }
+    class Cardapio {
+        -List~ItemCardapio~ itens
+        +adicionarItem(ItemCardapio)
+        +getItens() List~ItemCardapio~
+        +mostrarCardapio() String
+    }
+    class ItemCardapio {
+        -String nome
+        -String descricao
+        -BigDecimal preco
+        -Categoria categoria
+        -int tempo_preparo
+    }
+    class Categoria {
+        <<enumeration>>
+        ENTRADA
+        PRINCIPAL
+        BEBIDA
+        SOBREMESA
+    }
+
+    Restaurante --> "1" Proprietario
+    Restaurante --> StatusRestaurante
+    Restaurante o-- "*" Funcionario : funcionarios
+    Restaurante *-- "*" Cardapio : cardapios
+    Restaurante o-- "*" Pedido : pedidos
+    Funcionario --> "1" Restaurante : trabalha em
+    Restaurante ..> Entregador : busca disponível
+    Cardapio o-- "*" ItemCardapio
+    ItemCardapio --> Categoria
+
+    %% ===== Pedido =====
+    class Pedido {
+        -String id
+        -CanalVenda canal
+        -boolean comEntrega
+        -BigDecimal percentualTaxaServico
+        -BigDecimal taxaAtendimento
+        -boolean pago
+        +getSubtotal() BigDecimal
+        +getTaxaServico() BigDecimal
+        +getTotal() BigDecimal
+        +atribuirEntregador(Entregador)
+        +marcarComoPago()
+        +mostrarResumo() String
+    }
+    class ItemPedido {
+        -ItemCardapio item
+        -BigDecimal precoUnitario
+        -int quantidade
+        +somarQuantidade(int)
+        +subtotal() BigDecimal
+        +somarSubtotais(Collection~ItemPedido~)$ BigDecimal
+    }
+    class Carrinho {
+        -List~ItemPedido~ itens
+        +adicionar(ItemCardapio, int)
+        +estaVazio() boolean
+        +subtotal() BigDecimal
+    }
+    class CanalVenda {
+        <<enumeration>>
+        APLICATIVO
+        BALCAO
+        TELEFONE
+        -String descricao
+    }
+    class Moeda {
+        <<utility>>
+        +formatar(BigDecimal)$ String
+    }
+
+    Pedido --> "1" Cliente
+    Pedido --> "1" Restaurante
+    Pedido --> "0..1" Entregador
+    Pedido --> CanalVenda
+    Pedido *-- "1..*" ItemPedido
+    Pedido ..> Carrinho : construído a partir de
+    Pedido ..> Moeda
+    Carrinho *-- "*" ItemPedido
+    ItemPedido --> "1" ItemCardapio

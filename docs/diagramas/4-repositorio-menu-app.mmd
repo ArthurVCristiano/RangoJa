@@ -1,0 +1,111 @@
+classDiagram
+    direction TB
+
+    %% ===== Repositório =====
+    class RepositoryMockInterface~T~ {
+        <<interface>>
+        +save(T)
+        +update(T)
+        +get() List~T~
+        +delete(T)
+    }
+    class RepositorioMemoria~T~ {
+        -List~T~ objetos
+        +save(T)
+        +update(T)
+        +get() List~T~
+        +delete(T)
+    }
+    class RestauranteRepository {
+        +buscarPorProprietario(Proprietario) List~Restaurante~
+        +buscarPedidosPorProprietario(Proprietario) List~Pedido~
+        +buscarPedidosPorCliente(Cliente) List~Pedido~
+    }
+    RepositoryMockInterface <|.. RepositorioMemoria
+    RepositorioMemoria <|-- RestauranteRepository : T = Restaurante
+    RestauranteRepository ..> Restaurante
+    RestauranteRepository ..> Pedido
+    RestauranteRepository ..> Cliente
+    RestauranteRepository ..> Proprietario
+
+    %% ===== Menu (console) =====
+    class Console {
+        -Scanner scanner
+        +escrever(String)
+        +lerEntrada() String
+        +lerOpcao() int
+        +lerTexto(String) String
+        +lerTextoOpcional(String) String
+        +lerInteiro(String, int, int) int
+        +lerDecimal(String, BigDecimal, BigDecimal) BigDecimal
+        +confirmar(String) boolean
+        +escolher(String, List~T~, Function) T
+    }
+    class CriadorUsuario~T~ {
+        <<interface>>
+        +criar(String, String, String) T
+    }
+    class Menu {
+        <<abstract>>
+        #Console console
+        +exibir()* void
+        #selecionarUsuario(String, RepositoryMockInterface, CriadorUsuario) T
+    }
+    class MenuPrincipal {
+        -Map~String, Menu~ perfis
+        +exibir()
+    }
+    class MenuCliente {
+        +exibir()
+    }
+    class MenuProprietario {
+        -Map~String, CriadorPedido~ canais
+        +exibir()
+    }
+    class MenuAdministracao {
+        +exibir()
+    }
+    class FluxoPedido {
+        +montar(Restaurante, Cliente, CriadorPedido) Pedido
+    }
+    class FluxoPagamento {
+        +executar(List~Pedido~)
+    }
+
+    Menu <|-- MenuPrincipal
+    Menu <|-- MenuCliente
+    Menu <|-- MenuProprietario
+    Menu <|-- MenuAdministracao
+    Menu --> "1" Console
+    Menu ..> CriadorUsuario
+    Menu ..> RepositoryMockInterface
+    MenuPrincipal o-- "*" Menu : perfis
+    MenuCliente --> "1" RestauranteRepository
+    MenuCliente --> RepositoryMockInterface : clientes
+    MenuCliente --> "1" CriadorPedido
+    MenuCliente --> FluxoPedido
+    MenuCliente --> FluxoPagamento
+    MenuProprietario --> "1" RestauranteRepository
+    MenuProprietario --> RepositoryMockInterface : proprietarios, clientes
+    MenuProprietario --> "*" CriadorPedido : canais
+    MenuProprietario --> FluxoPedido
+    MenuProprietario --> FluxoPagamento
+    MenuAdministracao --> "1" Configuracao
+    FluxoPedido --> Console
+    FluxoPedido ..> Carrinho
+    FluxoPedido ..> CriadorPedido
+    FluxoPagamento --> Console
+    FluxoPagamento --> "1" ServicoPagamento
+
+    %% ===== App =====
+    class Main {
+        +main(String[])$
+    }
+    class DadosIniciais {
+        ~carregar(RepositoryMockInterface, RepositoryMockInterface, RestauranteRepository)$
+    }
+    Main ..> MenuPrincipal : cria
+    Main ..> DadosIniciais
+    Main ..> Configuracao
+    Main ..> RestauranteRepository
+    Main ..> ServicoPagamento

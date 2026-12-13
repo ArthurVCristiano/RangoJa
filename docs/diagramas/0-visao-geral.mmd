@@ -1,0 +1,124 @@
+classDiagram
+    direction TB
+
+    namespace usuarios {
+        class Usuario { <<abstract>> }
+        class Cliente
+        class Administrador
+        class Proprietario
+        class Funcionario { <<abstract>> }
+        class Cozinheiro
+        class Entregador
+        class StatusFuncionario { <<enumeration>> }
+    }
+    namespace restaurante {
+        class Restaurante
+        class StatusRestaurante { <<enumeration>> }
+        class Cardapio
+        class ItemCardapio
+        class Categoria { <<enumeration>> }
+    }
+    namespace pedido {
+        class Pedido
+        class ItemPedido
+        class Carrinho
+        class CanalVenda { <<enumeration>> }
+    }
+    namespace config_util {
+        class Configuracao { <<singleton>> }
+        class GeradorIds
+        class Moeda
+    }
+    namespace canal {
+        class CriadorPedido { <<abstract>> }
+        class CriadorPedidoAplicativo
+        class CriadorPedidoBalcao
+        class CriadorPedidoTelefone
+    }
+    namespace pagamento {
+        class ServicoPagamento
+        class FabricaPagamento { <<interface>> }
+        class ProcessadorPagamento { <<interface>> }
+        class ComprovantePagamento { <<interface>> }
+        class ServicoAntifraude { <<interface>> }
+        class PagFacilFactory
+        class BancoDoValeFactory
+    }
+    namespace repository {
+        class RepositoryMockInterface~T~ { <<interface>> }
+        class RepositorioMemoria~T~
+        class RestauranteRepository
+    }
+    namespace menu {
+        class Menu { <<abstract>> }
+        class MenuPrincipal
+        class MenuCliente
+        class MenuProprietario
+        class MenuAdministracao
+        class FluxoPedido
+        class FluxoPagamento
+        class Console
+    }
+
+    Usuario <|-- Cliente
+    Usuario <|-- Administrador
+    Usuario <|-- Proprietario
+    Usuario <|-- Funcionario
+    Funcionario <|-- Cozinheiro
+    Funcionario <|-- Entregador
+    Funcionario --> StatusFuncionario
+    Funcionario --> Restaurante
+
+    Restaurante --> Proprietario
+    Restaurante --> StatusRestaurante
+    Restaurante o-- Funcionario
+    Restaurante *-- Cardapio
+    Restaurante o-- Pedido
+    Cardapio o-- ItemCardapio
+    ItemCardapio --> Categoria
+
+    Pedido --> Cliente
+    Pedido --> Restaurante
+    Pedido --> Entregador
+    Pedido --> CanalVenda
+    Pedido *-- ItemPedido
+    Carrinho *-- ItemPedido
+    ItemPedido --> ItemCardapio
+    Pedido ..> Moeda
+
+    Configuracao *-- GeradorIds
+    CriadorPedido --> Configuracao
+    CriadorPedido ..> Pedido
+    CriadorPedido <|-- CriadorPedidoAplicativo
+    CriadorPedido <|-- CriadorPedidoBalcao
+    CriadorPedido <|-- CriadorPedidoTelefone
+
+    FabricaPagamento <|.. PagFacilFactory
+    FabricaPagamento <|.. BancoDoValeFactory
+    FabricaPagamento ..> ProcessadorPagamento
+    FabricaPagamento ..> ComprovantePagamento
+    FabricaPagamento ..> ServicoAntifraude
+    ServicoPagamento --> FabricaPagamento
+    ServicoPagamento ..> Pedido
+
+    RepositoryMockInterface <|.. RepositorioMemoria
+    RepositorioMemoria <|-- RestauranteRepository
+    RestauranteRepository ..> Restaurante
+
+    Menu <|-- MenuPrincipal
+    Menu <|-- MenuCliente
+    Menu <|-- MenuProprietario
+    Menu <|-- MenuAdministracao
+    Menu --> Console
+    MenuPrincipal o-- Menu
+    MenuCliente --> RestauranteRepository
+    MenuCliente --> CriadorPedido
+    MenuProprietario --> RestauranteRepository
+    MenuProprietario --> CriadorPedido
+    MenuAdministracao --> Configuracao
+    MenuCliente --> FluxoPedido
+    MenuProprietario --> FluxoPedido
+    MenuCliente --> FluxoPagamento
+    MenuProprietario --> FluxoPagamento
+    FluxoPedido --> Carrinho
+    FluxoPagamento --> ServicoPagamento

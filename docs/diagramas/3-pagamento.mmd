@@ -1,0 +1,69 @@
+classDiagram
+    direction LR
+
+    %% ===== Abstract Factory =====
+    class FabricaPagamento {
+        <<interface>>
+        +criarProcessador() ProcessadorPagamento
+        +criarComprovante() ComprovantePagamento
+        +criarAntifraude() ServicoAntifraude
+    }
+    class ProcessadorPagamento {
+        <<interface>>
+        +processar(Pedido) String
+    }
+    class ComprovantePagamento {
+        <<interface>>
+        +gerar(Pedido, String) String
+    }
+    class ServicoAntifraude {
+        <<interface>>
+        +aprovar(Pedido) boolean
+    }
+
+    FabricaPagamento ..> ProcessadorPagamento : cria
+    FabricaPagamento ..> ComprovantePagamento : cria
+    FabricaPagamento ..> ServicoAntifraude : cria
+
+    %% ===== Família PagFácil =====
+    class PagFacilFactory
+    class PagFacilProcessador
+    class PagFacilComprovante
+    class PagFacilAntifraude {
+        -BigDecimal LIMITE = 500.00$
+    }
+    FabricaPagamento <|.. PagFacilFactory
+    ProcessadorPagamento <|.. PagFacilProcessador
+    ComprovantePagamento <|.. PagFacilComprovante
+    ServicoAntifraude <|.. PagFacilAntifraude
+    PagFacilFactory ..> PagFacilProcessador : «create»
+    PagFacilFactory ..> PagFacilComprovante : «create»
+    PagFacilFactory ..> PagFacilAntifraude : «create»
+
+    %% ===== Família Banco do Vale =====
+    class BancoDoValeFactory
+    class BancoDoValeProcessador
+    class BancoDoValeComprovante
+    class BancoDoValeAntifraude {
+        -BigDecimal LIMITE = 1000.00$
+    }
+    FabricaPagamento <|.. BancoDoValeFactory
+    ProcessadorPagamento <|.. BancoDoValeProcessador
+    ComprovantePagamento <|.. BancoDoValeComprovante
+    ServicoAntifraude <|.. BancoDoValeAntifraude
+    BancoDoValeFactory ..> BancoDoValeProcessador : «create»
+    BancoDoValeFactory ..> BancoDoValeComprovante : «create»
+    BancoDoValeFactory ..> BancoDoValeAntifraude : «create»
+
+    %% ===== Cliente da fábrica =====
+    class ServicoPagamento {
+        -Map~String, FabricaPagamento~ provedores
+        +getNomesProvedores() List~String~
+        +pagar(Pedido, String) Optional~String~
+    }
+    class Pedido
+    ServicoPagamento --> "*" FabricaPagamento : provedores
+    ServicoPagamento ..> Pedido
+    ProcessadorPagamento ..> Pedido
+    ComprovantePagamento ..> Pedido
+    ServicoAntifraude ..> Pedido
